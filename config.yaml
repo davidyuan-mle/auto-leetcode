@@ -1,0 +1,42 @@
+# Target companies to track (must match folder names in liquidslr repo)
+target_companies:
+  - Meta
+  - Google
+  - Amazon
+  - Apple
+  - Microsoft
+  - Netflix
+  - OpenAI
+
+# Companies without data → use these as proxy
+company_proxies:
+  Anthropic: [Google, OpenAI]
+  DeepMind: [Google]
+
+# Scoring weights (must sum to 1.0)
+scoring:
+  company_weight: 0.45
+  reddit_weight: 0.25
+  youtube_weight: 0.15
+  baseline_weight: 0.15
+
+# Time decay multipliers for company frequency data
+time_decay:
+  thirty_days: 1.0
+  three_months: 0.85
+  six_months: 0.6
+  more_than_six_months: 0.3
+
+# Pull command settings
+pull:
+  num_questions: 2
+  top_pool_size: 100
+  difficulty: Medium
+
+# Claude API settings
+solver:
+  model: claude-sonnet-4-5-20250929
+  max_tokens: 4096
+
+# Data directory
+data_dir: data
